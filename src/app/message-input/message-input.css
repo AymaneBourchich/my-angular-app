@@ -1,0 +1,17 @@
+.input-bar {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+
+.input-bar input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+}
+
+.input-bar button {
+  padding: 10px 16px;
+  border: none;
+  background: #007bff;
+  color: white;
+}

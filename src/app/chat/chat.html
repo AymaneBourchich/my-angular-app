@@ -1,0 +1,5 @@
+<div class="chat-container">
+    <app-message-list [messages]="messages"></app-message-list>
+    <app-message-input (send)="receiveMessage($event)"></app-message-input>
+</div>
+

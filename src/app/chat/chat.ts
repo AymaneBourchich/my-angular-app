@@ -1,6 +1,8 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { MessageList } from "../message-list/message-list";
+import { MessageInput } from "../message-input/message-input";
 
 interface Message {
   text: string;
@@ -10,7 +12,7 @@ interface Message {
 @Component({
   selector: 'app-chat',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MessageList, MessageInput],
   templateUrl: './chat.html',
   styleUrls:['./chat.css']
 })
@@ -19,11 +21,7 @@ export class Chat {
   messages: Message[] = [];
   inputText: string = "";
 
-  sendMessage() {
-    const text = this.inputText.trim();
-    if(!text) return;
-
+  receiveMessage(text: string) {
     this.messages.push({text, sender: 'user'})
-    this.inputText = ""
   }
 }
